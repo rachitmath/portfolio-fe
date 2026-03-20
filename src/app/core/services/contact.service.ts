@@ -92,6 +92,7 @@ export class ContactService {
 
     const autoReplyParams = {
       to_name: data.name,
+      service: this.getServiceLabel(data.service),
       to_email: data.email,
       from_name: 'Rachit Mathur'
     };

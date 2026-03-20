@@ -6,11 +6,12 @@ import { PortfolioDataService } from '../../core/services/portfolio-data.service
 import { ContactService, ContactFormData } from '../../core/services/contact.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { BadgeComponent } from '../../shared/components/badge/badge.component';
+import { SafeHtmlPipe } from '../../core/pipes/safe-html.pipe';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, ButtonComponent, BadgeComponent],
+  imports: [CommonModule, FormsModule, SafeHtmlPipe],
   template: `
     <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -29,7 +30,7 @@ import { BadgeComponent } from '../../shared/components/badge/badge.component';
 
           <!-- Main Headline -->
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-            I Build Scalable Backend Systems & 
+            Building Scalable Backend Systems & 
             <span class="bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent"> AI-Powered Applications</span>
           </h1>
 
@@ -111,7 +112,7 @@ import { BadgeComponent } from '../../shared/components/badge/badge.component';
               
               <div class="relative h-full bg-slate-800/80 backdrop-blur-xl border border-slate-700/50 rounded-2xl p-8 hover:border-sky-500/50 transition-all duration-300">
                 <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 flex items-center justify-center text-sky-400 mb-6">
-                  <span [innerHTML]="service.icon"></span>
+                  <span [innerHTML]="service.icon | safeHtml"></span>
                 </div>
 
                 <h3 class="text-xl font-bold text-white mb-4">{{ service.title }}</h3>
@@ -278,7 +279,7 @@ import { BadgeComponent } from '../../shared/components/badge/badge.component';
             @for (item of whyHireMe; track item.title) {
               <div class="bg-slate-800/50 backdrop-blur-xl border border-slate-700/50 rounded-xl p-6 hover:border-sky-500/50 transition-all">
                 <div class="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400 mb-4">
-                  <span [innerHTML]="item.icon"></span>
+                  <span [innerHTML]="item.icon | safeHtml"></span>
                 </div>
                 <h3 class="text-lg font-bold text-white mb-2">{{ item.title }}</h3>
                 <p class="text-slate-400 text-sm">{{ item.description }}</p>
