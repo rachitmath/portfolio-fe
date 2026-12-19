@@ -1,12 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 import emailjs from '@emailjs/browser';
+import { ContactFormData } from '../models/portfolio.models';
+import { environment } from '../../../environments/environment';
 
-export interface ContactFormData {
-  name: string;
-  email: string;
-  service: string;
-  message: string;
-}
+export type { ContactFormData };
 
 export interface ValidationResult {
   isValid: boolean;
@@ -17,10 +14,10 @@ export interface ValidationResult {
   providedIn: 'root'
 })
 export class ContactService {
-  private readonly EMAILJS_PUBLIC_KEY = 'MKgbB9WcysCoVXljH';
-  private readonly EMAILJS_SERVICE_ID = 'service_wt1go8g';
-  private readonly EMAILJS_ADMIN_TEMPLATE_ID = 'template_gjx4zqp';
-  private readonly EMAILJS_AUTO_REPLY_TEMPLATE_ID = 'template_m57y90o';
+  private readonly EMAILJS_PUBLIC_KEY = environment.emailjs.publicKey;
+  private readonly EMAILJS_SERVICE_ID = environment.emailjs.serviceId;
+  private readonly EMAILJS_ADMIN_TEMPLATE_ID = environment.emailjs.adminTemplateId;
+  private readonly EMAILJS_AUTO_REPLY_TEMPLATE_ID = environment.emailjs.autoReplyTemplateId;
 
   readonly isLoading = signal(false);
   readonly isSuccess = signal(false);
@@ -126,9 +123,10 @@ export class ContactService {
 
   private getServiceLabel(service: string): string {
     const labels: Record<string, string> = {
+      role: 'Full-Time Role / Hiring',
       backend: 'Backend Architecture',
-      fullstack: 'Full-Stack Development',
-      ai: 'AI Integration',
+      fullstack: 'Full-Stack Engineering',
+      ai: 'Applied AI Engineering',
       consulting: 'Technical Consulting',
       other: 'Other'
     };

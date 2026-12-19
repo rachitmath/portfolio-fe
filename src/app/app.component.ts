@@ -10,7 +10,7 @@ import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/wha
   standalone: true,
   imports: [CommonModule, RouterOutlet, NavbarComponent, FooterComponent, WhatsAppButtonComponent],
   template: `
-    <div class="min-h-screen flex flex-col bg-slate-900">
+    <div class="min-h-screen flex flex-col bg-paper text-ink">
       <app-navbar />
       <main class="flex-1">
         <router-outlet />

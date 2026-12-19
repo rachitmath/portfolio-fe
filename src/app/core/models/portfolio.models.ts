@@ -71,6 +71,7 @@ export interface GitHubRepo {
 export interface ContactFormData {
   name: string;
   email: string;
+  service: string;
   message: string;
 }
 

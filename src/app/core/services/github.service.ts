@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of } from 'rxjs';
 import { GitHubRepo } from '../models/portfolio.models';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GitHubService {
-  private readonly baseUrl = 'https://api.github.com';
-  private readonly username = 'rachitmathur';
+  private readonly baseUrl = environment.githubApiUrl;
+  private readonly username = environment.githubUsername;
   
   constructor(private http: HttpClient) {}
   

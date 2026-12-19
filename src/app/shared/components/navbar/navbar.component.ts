@@ -1,92 +1,126 @@
-import { Component, inject, signal, HostListener } from '@angular/core';
+import { Component, signal, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { ThemeService } from '../../../core/services/theme.service';
+import { PortfolioDataService } from '../../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
-    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" 
-         [class]="scrolled() ? 'bg-slate-900/95 backdrop-blur-xl shadow-lg shadow-black/20' : 'bg-transparent'">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20">
-          <!-- Logo -->
-          <a routerLink="/" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-sky-500/30">
-              RM
-            </div>
-            <span class="text-xl font-bold text-white hidden sm:block">
-              Rachit Mathur
-            </span>
-          </a>
+    <!-- Sticky Orange Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 h-16 transition-colors duration-200 border-b border-white/20"
+            [class]="menuOpen() ? 'bg-ink border-white/10' : 'bg-brand'">
+      <div class="h-full max-w-[1440px] mx-auto px-5 sm:px-8 flex items-center justify-between">
+        <!-- Brand -->
+        <a routerLink="/" (click)="closeMenu()"
+           class="font-display font-bold text-white text-lg tracking-[-0.03em] flex items-center">
+          Rachit<span class="text-xs align-super ml-0.5 font-medium opacity-80">&reg;</span>
+        </a>
 
-          <!-- Desktop Navigation -->
-          <div class="hidden md:flex items-center gap-8">
-            <a href="#services"
-               class="text-slate-300 hover:text-white transition-colors font-medium">
-              Services
+        <!-- Desktop Center Nav -->
+        @if (!menuOpen()) {
+          <nav class="hidden md:flex items-center h-full">
+            <a routerLink="/" fragment="services"
+               class="h-full px-6 flex items-center text-[13px] font-medium text-white/85 hover:text-white border-l border-white/15 transition-colors">
+              Focus
             </a>
-            <a href="#case-studies"
-               class="text-slate-300 hover:text-white transition-colors font-medium">
-              Case Studies
+            <a routerLink="/projects" routerLinkActive="!text-white !bg-black/15"
+               class="h-full px-6 flex items-center text-[13px] font-medium text-white/85 hover:text-white border-l border-white/15 transition-colors">
+              Projects
             </a>
-            <a href="#contact"
-               class="text-slate-300 hover:text-white transition-colors font-medium">
+            <a routerLink="/experience" routerLinkActive="!text-white !bg-black/15"
+               class="h-full px-6 flex items-center text-[13px] font-medium text-white/85 hover:text-white border-l border-white/15 transition-colors">
+              Experience
+            </a>
+            <a routerLink="/blog" routerLinkActive="!text-white !bg-black/15"
+               class="h-full px-6 flex items-center text-[13px] font-medium text-white/85 hover:text-white border-l border-white/15 transition-colors">
+              Articles
+            </a>
+            <a routerLink="/contact" routerLinkActive="!text-white !bg-black/15"
+               class="h-full px-6 flex items-center text-[13px] font-medium text-white/85 hover:text-white border-x border-white/15 transition-colors">
               Contact
             </a>
-          </div>
+          </nav>
+        }
 
-          <!-- Right Section -->
-          <div class="flex items-center gap-4">
-            <!-- CTA Button -->
-            <a href="#contact" 
-               class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-sky-500 to-cyan-400 text-white text-sm font-semibold rounded-full shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 hover:scale-105 transition-all">
-              Book a Call
-            </a>
+        <!-- Menu Trigger -->
+        <button type="button"
+                (click)="toggleMenu()"
+                aria-label="Toggle navigation menu"
+                [attr.aria-expanded]="menuOpen()"
+                class="w-10 h-10 flex items-center justify-center text-white hover:opacity-75 transition-opacity">
+          @if (menuOpen()) {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          } @else {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          }
+        </button>
+      </div>
+    </header>
 
-            <!-- Mobile Menu Button -->
-            <button (click)="toggleMobileMenu()" 
-                    class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all">
-              @if (mobileMenuOpen()) {
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-              } @else {
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-              }
-            </button>
+    <!-- Full-Screen Dark Editorial Menu Overlay -->
+    @if (menuOpen()) {
+      <div class="fixed inset-0 z-40 bg-ink pt-16 overflow-y-auto animate-fade-in">
+        <div class="min-h-[calc(100vh-4rem)] max-w-[1440px] mx-auto px-5 sm:px-8 py-12 grid lg:grid-cols-12 gap-12 items-end">
+          <!-- Left Giant Links -->
+          <nav class="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
+            @for (item of menuItems; track item.label) {
+              <a [routerLink]="item.path"
+                 (click)="closeMenu()"
+                 class="group flex items-center justify-between py-5 sm:py-6 text-white hover:text-brand transition-colors">
+                <span class="font-display font-extrabold uppercase tracking-[-0.04em] text-4xl sm:text-6xl leading-none">
+                  {{ item.label }}
+                </span>
+                <span class="text-white/40 group-hover:text-brand group-hover:rotate-90 transition-all duration-300 text-2xl font-light">
+                  +
+                </span>
+              </a>
+            }
+          </nav>
+
+          <!-- Right Contact Info -->
+          <div class="lg:col-span-5 lg:pl-12 space-y-8 pb-2">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 mb-2">Email</div>
+              <a [href]="'mailto:' + profile.email"
+                 class="text-xl sm:text-2xl font-display font-semibold text-white hover:text-brand transition-colors">
+                {{ profile.email }}
+              </a>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 mb-2">Location</div>
+              <div class="text-lg font-display font-medium text-white/85">{{ profile.location }}</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 mb-2">Availability</div>
+              <div class="inline-flex items-center gap-2 text-sm text-white/85">
+                <span class="w-2 h-2 rounded-full bg-brand"></span>
+                Open to senior &amp; staff engineering roles
+              </div>
+            </div>
+            <div class="flex items-center gap-5 pt-4 border-t border-white/10">
+              <a [href]="profile.github" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs uppercase tracking-wider text-white/60 hover:text-brand transition-colors">
+                GitHub ↗
+              </a>
+              <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs uppercase tracking-wider text-white/60 hover:text-brand transition-colors">
+                LinkedIn ↗
+              </a>
+              <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs uppercase tracking-wider text-white/60 hover:text-brand transition-colors">
+                WhatsApp ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- Mobile Menu -->
-      @if (mobileMenuOpen()) {
-        <div class="md:hidden bg-slate-900/95 backdrop-blur-xl border-t border-slate-800">
-          <div class="px-4 py-6 space-y-4">
-            <a href="#services" (click)="closeMobileMenu()"
-               class="block px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors font-medium">
-              Services
-            </a>
-            <a href="#case-studies" (click)="closeMobileMenu()"
-               class="block px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors font-medium">
-              Case Studies
-            </a>
-            <a href="#contact" (click)="closeMobileMenu()"
-               class="block px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors font-medium">
-              Contact
-            </a>
-            <a href="#contact" 
-               class="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-sky-500 to-cyan-400 text-white font-semibold rounded-xl shadow-lg mt-4">
-              Book a Call
-            </a>
-          </div>
-        </div>
-      }
-    </nav>
+    }
   `,
   styles: [`
     :host {
@@ -95,22 +129,32 @@ import { ThemeService } from '../../../core/services/theme.service';
   `]
 })
 export class NavbarComponent {
-  private themeService = inject(ThemeService);
-  
-  scrolled = signal(false);
-  mobileMenuOpen = signal(false);
-  isDark = this.themeService.isDark;
-  
-  @HostListener('window:scroll')
-  onScroll(): void {
-    this.scrolled.set(window.scrollY > 50);
+  private portfolioData = inject(PortfolioDataService);
+  profile = this.portfolioData.profile;
+  whatsappLink = this.portfolioData.whatsappLink;
+
+  menuOpen = signal(false);
+
+  menuItems = [
+    { label: 'Home', path: '/' },
+    { label: 'Projects', path: '/projects' },
+    { label: 'Experience', path: '/experience' },
+    { label: 'Articles', path: '/blog' },
+    { label: 'Contact', path: '/contact' }
+  ];
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
   }
-  
-  toggleMobileMenu(): void {
-    this.mobileMenuOpen.update(v => !v);
+
+  toggleMenu(): void {
+    this.menuOpen.update(v => !v);
+    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }
-  
-  closeMobileMenu(): void {
-    this.mobileMenuOpen.set(false);
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+    document.body.style.overflow = '';
   }
 }

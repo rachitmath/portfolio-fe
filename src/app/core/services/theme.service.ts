@@ -1,17 +1,17 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal, effect, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
+  private platformId = inject(PLATFORM_ID);
   private isDarkSignal = signal(true);
   
   readonly isDark = this.isDarkSignal.asReadonly();
   
   constructor() {
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId)) {
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme) {
         this.isDarkSignal.set(savedTheme === 'dark');
@@ -22,7 +22,7 @@ export class ThemeService {
     }
     
     effect(() => {
-      if (typeof window !== 'undefined') {
+      if (isPlatformBrowser(this.platformId)) {
         const isDark = this.isDarkSignal();
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
         document.documentElement.classList.toggle('dark', isDark);

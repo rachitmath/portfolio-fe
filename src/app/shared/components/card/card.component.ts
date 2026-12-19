@@ -6,13 +6,13 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div [class]="cardClasses" [class.hoverable]="hoverable">
+    <div [class]="cardClasses">
       @if (image) {
-        <div class="relative overflow-hidden rounded-t-xl">
-          <img [src]="image" [alt]="title" class="w-full h-48 object-cover transition-transform duration-500" [class.group-hover:scale-110]="hoverable">
+        <div class="relative overflow-hidden border-b border-stone-line">
+          <img [src]="image" [alt]="title || 'Card image'" class="w-full h-48 object-cover transition-transform duration-500" [class.group-hover:scale-105]="hoverable">
           @if (badge) {
-            <div class="absolute top-4 left-4">
-              <span class="px-3 py-1 text-xs font-semibold bg-primary-500 text-white rounded-full shadow-lg">
+            <div class="absolute top-3 left-3">
+              <span class="px-2 py-0.5 font-mono text-[10px] uppercase bg-brand text-white">
                 {{ badge }}
               </span>
             </div>
@@ -23,18 +23,18 @@ import { CommonModule } from '@angular/common';
         @if (title || subtitle) {
           <div class="mb-4">
             @if (title) {
-              <h3 class="text-xl font-bold text-white group-hover:text-primary-400 transition-colors">{{ title }}</h3>
+              <h3 class="font-display text-lg font-bold text-ink tracking-tight">{{ title }}</h3>
             }
             @if (subtitle) {
-              <p class="text-sm text-gray-400 mt-1">{{ subtitle }}</p>
+              <p class="font-mono text-[11px] text-stone-display mt-1">{{ subtitle }}</p>
             }
           </div>
         }
-        <div class="text-gray-300">
+        <div class="text-stone-body text-sm">
           <ng-content></ng-content>
         </div>
         @if (footer) {
-          <div class="mt-4 pt-4 border-t border-white/10">
+          <div class="mt-4 pt-4 border-t border-stone-line">
             <ng-content select="[card-footer]"></ng-content>
           </div>
         }
@@ -55,16 +55,16 @@ export class CardComponent {
   @Input() image?: string;
   @Input() badge?: string;
   @Input() footer = false;
-  
+
   get cardClasses(): string {
-    const base = 'rounded-xl overflow-hidden transition-all duration-300';
-    
+    const base = 'overflow-hidden border transition-colors duration-200 group';
+
     const variants: Record<string, string> = {
-      default: 'bg-slate-800/50 backdrop-blur-xl border border-slate-700/30 hover:bg-slate-700/30',
-      glass: 'bg-slate-800/50 backdrop-blur-xl border border-slate-700/30 hover:bg-slate-700/30',
-      gradient: 'bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/30 hover:border-sky-500/50'
+      default: 'bg-white border-stone-line hover:border-ink',
+      glass: 'bg-paper border-stone-line hover:border-ink',
+      gradient: 'bg-ink border-white/10 text-white'
     };
-    
-    return `${base} ${variants[this.variant]} group`;
+
+    return `${base} ${variants[this.variant]}`;
   }
 }

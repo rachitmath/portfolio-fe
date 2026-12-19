@@ -7,56 +7,51 @@ import { PortfolioDataService } from '../../../core/services/portfolio-data.serv
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="skills" class="py-24 bg-slate-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <span class="text-sky-400 font-semibold tracking-wider uppercase text-sm">Expertise</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Tech Stack & Skills</h2>
-          <p class="text-slate-400 text-lg max-w-2xl mx-auto">
-            Technologies I work with to bring ideas to life.
-          </p>
+    <section id="skills" class="bg-ink text-white">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-28">
+        <div class="eyebrow-tag-dark mb-8">
+          <span class="text-brand">&#10035;</span>
+          Capabilities
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          @for (group of skillGroups; track group.category) {
-            <div class="group relative">
-              <!-- Glow effect on hover -->
-              <div class="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-purple-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity blur-xl"></div>
-              
-              <div class="relative bg-slate-800/50 backdrop-blur-xl border border-slate-700/30 rounded-2xl p-6 hover:bg-slate-700/30 transition-all duration-300 h-full">
-                <!-- Header -->
-                <div class="flex items-center gap-4 mb-6">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/20 to-purple-500/20 flex items-center justify-center text-2xl">
-                    {{ group.icon }}
-                  </div>
-                  <div>
-                    <h3 class="text-lg font-bold text-white">{{ group.title }}</h3>
-                    <p class="text-slate-400 text-sm">{{ group.skills.length }} technologies</p>
-                  </div>
-                </div>
+        <h2 class="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-4xl sm:text-6xl mb-14">
+          RACHIT<span class="text-brand align-super text-xl font-bold ml-1">&reg;</span>
+          <br>
+          <span class="text-white/40">TECH STACK</span>
+        </h2>
 
-                <!-- Skills -->
-                <div class="flex flex-wrap gap-2">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10">
+          @for (group of skillGroups; track group.category; let i = $index) {
+            <div class="bg-ink-soft p-7 sm:p-8 flex flex-col justify-between min-h-[220px] hover:bg-[#191919] transition-colors">
+              <div class="flex items-start justify-between mb-6">
+                <span class="text-brand font-mono text-xs">0{{ i + 1 }}</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-white/35">
+                  {{ group.skills.length }} tools
+                </span>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold uppercase tracking-[-0.02em] text-lg text-white mb-4">
+                  {{ group.title }}
+                </h3>
+                <div class="flex flex-wrap gap-1.5">
                   @for (skill of group.skills; track skill) {
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-900/50 border border-slate-600/30 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 hover:border-slate-500/50 transition-all cursor-default">
-                      {{ skill }}
-                    </span>
+                    <span class="tag-chip-dark">{{ skill }}</span>
                   }
                 </div>
               </div>
             </div>
           }
-        </div>
 
-        <!-- Additional Tools -->
-        <div class="mt-16 text-center">
-          <p class="text-slate-400 mb-6">Also proficient with</p>
-          <div class="flex flex-wrap justify-center gap-3">
-            @for (tool of additionalTools; track tool) {
-              <span class="px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/30 text-slate-300 text-sm hover:text-sky-400 hover:border-sky-500/30 transition-all cursor-default">
-                {{ tool }}
-              </span>
-            }
+          <div class="bg-ink p-7 sm:p-8 flex flex-col justify-between min-h-[220px]">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+              &#10035; Also comfortable with
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-8">
+              @for (tool of additionalTools; track tool) {
+                <span class="tag-chip-dark">{{ tool }}</span>
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -70,11 +65,10 @@ import { PortfolioDataService } from '../../../core/services/portfolio-data.serv
 })
 export class SkillsGridComponent {
   private portfolioData = inject(PortfolioDataService);
-  
+
   skillGroups = this.portfolioData.skillGroups;
 
   additionalTools = [
-    'VS Code', 'Git', 'GitHub', 'GitLab', 'Jira', 'Notion', 'Figma', 'Postman',
-    'AWS Console', 'Docker Hub', 'Nginx', 'Linux', 'Vim', 'Webpack', 'Vite'
+    'Git', 'GitHub', 'GitLab', 'Postman', 'Figma', 'Vite', 'Webpack', 'Jira'
   ];
 }
